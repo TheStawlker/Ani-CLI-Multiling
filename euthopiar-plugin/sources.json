@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "description": "Registre de plateformes officielles. Ajouter uniquement des services autorisés et vérifier les URL avant publication.",
+  "sources": [
+    {
+      "id": "crunchyroll",
+      "name": "Crunchyroll",
+      "homepage": "https://www.crunchyroll.com/",
+      "searchUrl": "https://www.crunchyroll.com/search?q={query}",
+      "languages": ["VF", "VOSTFR"],
+      "kind": "official-platform",
+      "enabled": true
+    },
+    {
+      "id": "adn",
+      "name": "Animation Digital Network",
+      "homepage": "https://animationdigitalnetwork.fr/",
+      "searchUrl": "https://animationdigitalnetwork.fr/",
+      "languages": ["VF", "VOSTFR"],
+      "kind": "official-platform",
+      "enabled": true
+    },
+    {
+      "id": "netflix",
+      "name": "Netflix",
+      "homepage": "https://www.netflix.com/",
+      "searchUrl": "https://www.netflix.com/search?q={query}",
+      "languages": ["VF", "VOSTFR"],
+      "kind": "official-platform",
+      "enabled": true
+    },
+    {
+      "id": "prime-video",
+      "name": "Prime Video",
+      "homepage": "https://www.primevideo.com/",
+      "searchUrl": "https://www.primevideo.com/search/ref=atv_nb_sr?phrase={query}",
+      "languages": ["VF", "VOSTFR"],
+      "kind": "official-platform",
+      "enabled": true
+    }
+  ]
+}
