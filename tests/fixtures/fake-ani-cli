@@ -1,0 +1,38 @@
+#!/bin/sh
+# Fixture minimale reproduisant la surface de fonctions d'ani-cli pour les tests du pont.
+
+anidb_search() { printf "one-piece-1\tOne Piece\n"; }
+anidb_episodes() { printf "11\t1\n12\t2\n"; }
+anidb_m3u8() { printf "1080p >https://cdn.test/ep.m3u8\n"; }
+anidb_desc() { seasons=""; }
+anidb_languages() { printf "jpn\tJapanese\n"; }
+sama_search() { printf "sama:one-piece\tOne Piece\n"; }
+sama_seasons() { printf "saison1\tSaison 1\n"; }
+sama_eps_rows() { printf "1\t1\thttps://lecteur.test/1\n"; }
+sama_require_domain() { sama_domain="anime-sama.test"; }
+sama_load_episodes() { ep_list="1
+2"; episode_maps=$(printf "1\t1\n2\t2"); }
+franime_search() { printf "franime:11\tOne Piece\n"; }
+franime_details() { printf "/tmp/fake.json\n"; }
+franime_seasons_list() { printf "0\tSaison 1 (2 eps)\n"; }
+franime_eps_count() { printf "2\n"; }
+franime_lecteurs() { printf "0\tsibnet\n"; }
+franime_load_episodes() { ep_list="1
+2"; }
+aw_search() { printf "aniworld:one-piece\tOne Piece\n"; }
+aw_seasons() { printf "staffel-1\tStaffel 1\n"; }
+aw_eps_count() { printf "2\n"; }
+aw_episode_links() { printf "1\t9\tVOE\n"; }
+aw_load_episodes() { ep_list="1
+2"; }
+aw_pick_url() { printf "https://cdn.test/aw.mp4\n"; }
+extract_video_url() { printf "https://cdn.test/video.mp4\n"; }
+get_video_link() { video_link="https://cdn.test/video.mp4"; links="best >https://cdn.test/video.mp4"; }
+update_history() { :; }
+dep_ch_failover() { printf "curl\n"; }
+die() { printf "%s\n" "$*" >&2; exit 1; }
+info() { printf "%s\n" "$*"; }
+
+# MAIN
+echo "fixture main should not run" >&2
+exit 99
