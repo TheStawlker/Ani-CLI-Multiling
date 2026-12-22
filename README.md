@@ -14,15 +14,20 @@ Fork enrichi de [ani-cli](https://github.com/pystardust/ani-cli) : recherchez, r
 4. [Désinstaller](#-désinstaller)
 5. [Site par défaut](#-site-par-défaut)
 6. [Démarrage rapide](#-démarrage-rapide)
-7. [Les trois sources en détail](#-les-trois-sources-en-détail)
-8. [Toutes les options en ligne de commande](#-toutes-les-options-en-ligne-de-commande)
-9. [Menu pendant la lecture](#-menu-pendant-la-lecture)
-10. [Variables d'environnement](#-variables-denvironnement)
-11. [Fichier de configuration](#-fichier-de-configuration)
-12. [Fichiers utilisés](#-fichiers-utilisés)
-13. [Dépendances](#-dépendances)
-14. [Dépannage](#-dépannage)
-15. [Crédits & licence](#-crédits--licence)
+7. [Interface locale style Netflix](#-interface-locale-style-netflix)
+8. [Sources custom](#-sources-custom)
+9. [Téléchargements, reprise et playlists](#-téléchargements-reprise-et-playlists)
+10. [Android TV / Smart TV](#-android-tv--smart-tv)
+11. [Les trois sources en détail](#-les-trois-sources-en-détail)
+12. [Toutes les options en ligne de commande](#-toutes-les-options-en-ligne-de-commande)
+13. [Menu pendant la lecture](#-menu-pendant-la-lecture)
+14. [Variables d'environnement](#-variables-denvironnement)
+15. [Fichier de configuration](#-fichier-de-configuration)
+16. [Fichiers utilisés](#-fichiers-utilisés)
+17. [Dépendances](#-dépendances)
+18. [Tests](#-tests)
+19. [Dépannage](#-dépannage)
+20. [Crédits & licence](#-crédits--licence)
 
 ---
 
@@ -42,6 +47,9 @@ Fork enrichi de [ani-cli](https://github.com/pystardust/ani-cli) : recherchez, r
 - 🎚️ Qualité au choix, menus `fzf`/`rofi`/`dmenu`, historique de reprise multi-sources, téléchargement, Syncplay
 - 🔤 Sur anidb : langue de dub avec liste de priorités et repli (`--dub-lang fre,eng,jpn`)
 - 🧩 Changement de langue, saison et qualité à la volée pendant la lecture
+- 🖥️ **Interface web locale** style Netflix (`./ani-cli-ui`) par-dessus la CLI, sans modifier son fonctionnement
+- 🔌 **Sources custom** extensibles (`sources.d/`) : vous ajoutez uniquement vos propres catalogues
+- 📺 Navigation télécommande / D-pad, PWA, écoute réseau local pour Android TV et Smart TV
 
 ---
 
@@ -181,6 +189,97 @@ man ani-cli                           # aide complète
 
 ---
 
+## 🖥️ Interface locale style Netflix
+
+La CLI `ani-cli` reste inchangée. L'interface web est un **complément local** : thème sombre, bannière, carrousels, recherche, fiches, épisodes, lecture.
+
+Prérequis : **Python 3** (bibliothèque standard uniquement, aucun paquet pip).
+
+```sh
+./ani-cli-ui                         # http://127.0.0.1:8765
+./ani-cli-ui --port 9000             # autre port
+./ani-cli-ui --host 0.0.0.0          # accessible depuis le réseau local / TV
+python3 ui/server.py --help
+```
+
+Par défaut le serveur n'écoute que sur la machine locale (`127.0.0.1`).
+
+Depuis une fiche, **Lecture** ouvre le lecteur intégré (navigateur) ou le lecteur configuré. **Lire avec la CLI** délègue à `ani-cli` existant.
+
+Le catalogue affiché vient des **sources custom activées**. Le plugin `demo-local` fournit un catalogue mock hors-ligne pour essayer l'interface sans aucune source distante.
+
+---
+
+## 🔌 Sources custom
+
+Le projet **n'ajoute, ne scrape et ne code en dur aucune source de streaming tierce**. Vous branchez vos propres sources.
+
+Documentation du contrat : [`sources.d/README.md`](sources.d/README.md).
+
+1. Créez `~/.config/ani-cli/sources.d/ma-source/manifest.json` (ou utilisez l'onglet **Sources**).
+2. Ajoutez un `catalog.json` **ou** un adaptateur (`adapter.py` / script) qui répond à `search`, `items`, `episodes`, `stream` (et optionnellement `home`, `open`, `health`).
+3. Activez, désactivez et testez la source dans l'interface ou :
+
+```sh
+./ani-cli-ui sources list
+./ani-cli-ui sources test demo-local
+./ani-cli-ui sources disable demo-local
+./ani-cli-ui sources enable demo-local
+./ani-cli-ui sources refresh ma-source
+```
+
+Pour chaque source, vous pouvez déclarer `base_url`, `fallback_urls` et `health_path`. Le résolveur suit les redirections 301/302/303/307/308, sonde la disponibilité, met le résultat en cache (TTL) et bascule sur l'URL de secours si besoin. Seules **vos** URL sont interrogées.
+
+---
+
+## 📥 Téléchargements, reprise et playlists
+
+### Télécharger
+
+Dans une fiche, **Télécharger** enregistre le flux résolu par la source custom dans le dossier choisi (Réglages, défaut `~/Videos/ani-cli`). Outils utilisés s'ils sont présents : copie locale, `yt-dlp`, `ffmpeg`, `curl`.
+
+```sh
+./ani-cli-ui download --source demo-local --item aurore-de-verre --episode 1
+./ani-cli-ui download --source demo-local --item aurore-de-verre --episode 1 --dir /mnt/disque/videos
+./ani-cli-ui downloads
+```
+
+L'onglet **Téléchargements** affiche l'avancement (en cours, terminé, erreur, annulation) et permet de relire les fichiers hors ligne.
+
+### Reprendre la lecture
+
+La position (timestamp / pourcentage) est enregistrée dans `~/.local/state/ani-cli/ui-history.json`. La rangée **Reprendre la lecture** apparaît en haut de l'accueil avec une barre de progression. La lecture reprend au bon timestamp (lecteur web, ou `--start` avec mpv).
+
+```sh
+./ani-cli-ui history --continue
+```
+
+### Playlists
+
+Playlists intégrées : **Ma liste**, **Films du moment**, **Animes en cours**. Vous pouvez créer, renommer, réordonner et remplir des playlists personnalisées. Les listes non vides apparaissent comme rangées sur l'accueil.
+
+```sh
+./ani-cli-ui playlists list
+./ani-cli-ui playlists create "Week-end"
+./ani-cli-ui playlists rename week-end "Soirée"
+```
+
+Stockage : `~/.local/state/ani-cli/ui-playlists.json`.
+
+---
+
+## 📺 Android TV / Smart TV
+
+1. Sur le PC, lancez `./ani-cli-ui --host 0.0.0.0`.
+2. Notez l'adresse affichée (`http://192.168.x.x:8765/`).
+3. Sur la TV, ouvrez le navigateur (ou « Internet ») et saisissez cette adresse. Le PC et la TV doivent être sur le même réseau.
+4. L'interface est une PWA (`manifest.json`) : vous pouvez l'ajouter à l'écran d'accueil si le navigateur TV le permet.
+5. Naviguez à la télécommande : **flèches** pour le focus, **OK / Entrée** pour valider, **Retour / Échap** pour revenir. Le focus est agrandi pour une lecture à distance (interface 10 pieds, 1080p / 4K).
+
+La lecture se fait dans le navigateur de la TV (lecteur HTML5) ou, si vous lancez la lecture côté PC, avec mpv/VLC.
+
+---
+
 ## 🌍 Les trois sources en détail
 
 ### anime-sama (`--site anime-sama`)
@@ -304,6 +403,13 @@ Priorité : **défauts intégrés < config < variables d'environnement < options
 | `~/.local/state/ani-cli/ani-hsts` | Historique (`épisode \t id \t titre`) ; les entrées mémorisent la source et la saison : `sama:naruto@saison1`, `franime:11@0` |
 | `~/.local/state/ani-cli/franime-index.tsv` | Cache de recherche franime (24 h) |
 | `~/.local/state/ani-cli/franime-<id>.json` | Détails d'un anime franime |
+| `~/.config/ani-cli/ui.json` | Réglages de l'interface (lecteur, dossier de téléchargement, sources activées) |
+| `~/.config/ani-cli/sources.d/` | Vos plugins de sources custom |
+| `~/.cache/ani-cli/ui-resolver.json` | Cache de résolution de domaine des sources custom |
+| `~/.local/state/ani-cli/ui-history.json` | Historique UI et positions de reprise |
+| `~/.local/state/ani-cli/ui-playlists.json` | Playlists |
+| `~/.local/state/ani-cli/ui-downloads.json` | File et statut des téléchargements UI |
+| `~/Videos/ani-cli/` | Dossier de téléchargement par défaut de l'interface |
 
 ---
 
@@ -314,8 +420,19 @@ Priorité : **défauts intégrés < config < variables d'environnement < options
 | Obligatoires | curl, sed, grep, awk, tput (ncurses) |
 | Fortement conseillés | fzf (menus), mpv ou vlc (lecture) |
 | Selon usage | yt-dlp **ou** ffmpeg (`-d`) · python3 **ou** jq (source franime) · rofi/dmenu · syncplay · ani-skip (`--skip`) |
+| Interface `ani-cli-ui` | python3 (stdlib). Téléchargements UI : `curl`, et si besoin `yt-dlp` ou `ffmpeg` |
 
 💡 Sur anidb, en cas de « Blocked by cloudflare », installez `curl-impersonate` (ex. `curl-chrome116`) : ani-cli l'utilise automatiquement s'il est présent.
+
+---
+
+## 🧪 Tests
+
+```sh
+python3 -m unittest discover -s ui/tests -v
+```
+
+Les tests couvrent la résolution de domaine (redirections, failover, cache), le chargement des plugins custom, l'API du serveur local, les téléchargements, l'historique de reprise et les playlists.
 
 ---
 
@@ -331,6 +448,9 @@ Priorité : **défauts intégrés < config < variables d'environnement < options
 | La commande n'existe pas après installation | Ouvrez un nouveau terminal ou `source ~/.profile` |
 | Historique cassé | `ani-cli -D` efface tout ; sauvegardez `~/.local/state/ani-cli/ani-hsts` avant manipulation |
 | Windows : aucun son/lecteur | Installer mpv.exe et l'ajouter au PATH Windows, puis rouvrir Git Bash |
+| L'interface ne démarre pas | Vérifier `python3 --version` puis `./ani-cli-ui --help` |
+| La TV n'atteint pas l'interface | Relancer avec `--host 0.0.0.0`, vérifier le pare-feu et que TV et PC sont sur le même réseau |
+| Catalogue vide | Activer `demo-local` ou ajouter une source dans `sources.d/` / l'onglet Sources |
 
 ---
 
