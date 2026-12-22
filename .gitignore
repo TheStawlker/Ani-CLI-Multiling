@@ -8,3 +8,8 @@ Thumbs.db
 # sorties de téléchargement ani-cli
 *.mp4
 *.mkv
+# média de démonstration généré localement
+sources.d/demo-local/demo.mp4
+__pycache__/
+*.pyc
+.pytest_cache/

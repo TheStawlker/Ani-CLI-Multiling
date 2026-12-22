@@ -1,0 +1,15 @@
+{
+  "id": "demo-local",
+  "name": "Démo locale",
+  "version": "1.0.0",
+  "description": "Catalogue mock hors-ligne pour tester l'interface, le contrat de plugin, la lecture, le téléchargement et les playlists. Aucune source tierce.",
+  "type": "adapter",
+  "adapter": "adapter.py",
+  "catalog": "catalog.json",
+  "base_url": "",
+  "fallback_urls": [],
+  "health_path": null,
+  "enabled": true,
+  "builtin_demo": true,
+  "capabilities": ["home", "search", "items", "episodes", "stream", "open", "health"]
+}

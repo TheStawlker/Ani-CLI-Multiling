@@ -1,0 +1,173 @@
+{
+  "featured": "aurore-de-verre",
+  "rows": [
+    {
+      "id": "tendances",
+      "title": "Tendances",
+      "items": ["aurore-de-verre", "cartographes", "station-nadir", "horloge-sable", "ville-basse", "dernier-phare"]
+    },
+    {
+      "id": "nouveautes",
+      "title": "Nouveautés",
+      "items": ["atelier-des-ombres", "ligne-13", "mer-interieure", "papier-lune", "nord-muet", "salle-des-cartes"]
+    },
+    {
+      "id": "films",
+      "title": "Films",
+      "items": ["dernier-phare", "horloge-sable", "mer-interieure", "nord-muet"]
+    },
+    {
+      "id": "series",
+      "title": "Séries et récits longs",
+      "items": ["aurore-de-verre", "cartographes", "station-nadir", "ville-basse", "atelier-des-ombres", "ligne-13", "papier-lune", "salle-des-cartes"]
+    }
+  ],
+  "items": [
+    {
+      "id": "aurore-de-verre",
+      "title": "Aurore de verre",
+      "kind": "serie",
+      "year": 2024,
+      "genres": ["Drame", "Mystère"],
+      "poster": "#7a1f2b",
+      "synopsis": "Dans une cité où les souvenirs se figent dans le verre, une restauratrice découvre une aurore qui n'aurait jamais dû exister.",
+      "episodes": [
+        {"id": "1", "number": 1, "title": "La fêlure"},
+        {"id": "2", "number": 2, "title": "Atelier nord"},
+        {"id": "3", "number": 3, "title": "Ce que retient la lumière"}
+      ]
+    },
+    {
+      "id": "cartographes",
+      "title": "Les Cartographes",
+      "kind": "serie",
+      "year": 2023,
+      "genres": ["Aventure"],
+      "poster": "#1f4d6b",
+      "synopsis": "Une guilde dessine des cartes de territoires qui disparaissent dès qu'on les quitte des yeux.",
+      "episodes": [
+        {"id": "1", "number": 1, "title": "Encre et sel"},
+        {"id": "2", "number": 2, "title": "Le pli du monde"}
+      ]
+    },
+    {
+      "id": "station-nadir",
+      "title": "Station Nadir",
+      "kind": "serie",
+      "year": 2025,
+      "genres": ["Science-fiction"],
+      "poster": "#243056",
+      "synopsis": "À la station la plus basse de l'orbite, l'équipage capte un signal venu d'en dessous.",
+      "episodes": [
+        {"id": "1", "number": 1, "title": "Sous le plancher"},
+        {"id": "2", "number": 2, "title": "Fréquence morte"},
+        {"id": "3", "number": 3, "title": "Nadir"}
+      ]
+    },
+    {
+      "id": "horloge-sable",
+      "title": "L'Horloge de sable",
+      "kind": "film",
+      "year": 2022,
+      "genres": ["Fantastique"],
+      "poster": "#6b4a1f",
+      "synopsis": "Un horloger reçoit une commande : fabriquer une horloge dont le sable remonte.",
+      "episodes": [{"id": "1", "number": 1, "title": "Film"}]
+    },
+    {
+      "id": "ville-basse",
+      "title": "Ville basse",
+      "kind": "serie",
+      "year": 2021,
+      "genres": ["Polar"],
+      "poster": "#2c2c2c",
+      "synopsis": "Deux inspectrices descendent dans les niveaux oubliés d'une métropole verticale.",
+      "episodes": [
+        {"id": "1", "number": 1, "title": "Niveau -4"},
+        {"id": "2", "number": 2, "title": "Les lampes"}
+      ]
+    },
+    {
+      "id": "dernier-phare",
+      "title": "Le Dernier phare",
+      "kind": "film",
+      "year": 2020,
+      "genres": ["Drame"],
+      "poster": "#1d4a45",
+      "synopsis": "Un gardien refuse d'éteindre un phare que plus aucun navire ne consulte.",
+      "episodes": [{"id": "1", "number": 1, "title": "Film"}]
+    },
+    {
+      "id": "atelier-des-ombres",
+      "title": "Atelier des ombres",
+      "kind": "serie",
+      "year": 2025,
+      "genres": ["Animation", "Conte"],
+      "poster": "#4a2458",
+      "synopsis": "Des apprentis animent des silhouettes qui refusent de rentrer dans le cadre.",
+      "episodes": [
+        {"id": "1", "number": 1, "title": "Premier trait"},
+        {"id": "2", "number": 2, "title": "Hors champ"}
+      ]
+    },
+    {
+      "id": "ligne-13",
+      "title": "Ligne 13",
+      "kind": "serie",
+      "year": 2024,
+      "genres": ["Thriller"],
+      "poster": "#5a1d1d",
+      "synopsis": "Un dernier métro continue de circuler après la fermeture officielle de la ligne.",
+      "episodes": [
+        {"id": "1", "number": 1, "title": "Terminus"},
+        {"id": "2", "number": 2, "title": "Voie de garage"}
+      ]
+    },
+    {
+      "id": "mer-interieure",
+      "title": "Mer intérieure",
+      "kind": "film",
+      "year": 2019,
+      "genres": ["Romance"],
+      "poster": "#1a3d5c",
+      "synopsis": "Deux cartographes se retrouvent au bord d'une mer qui n'existe sur aucune carte officielle.",
+      "episodes": [{"id": "1", "number": 1, "title": "Film"}]
+    },
+    {
+      "id": "papier-lune",
+      "title": "Papier lune",
+      "kind": "serie",
+      "year": 2023,
+      "genres": ["Animation"],
+      "poster": "#3d4a22",
+      "synopsis": "Une enfant plie des lunes en papier pour éclairer un village sans électricité.",
+      "episodes": [
+        {"id": "1", "number": 1, "title": "Pli simple"},
+        {"id": "2", "number": 2, "title": "Pleine feuille"}
+      ]
+    },
+    {
+      "id": "nord-muet",
+      "title": "Nord muet",
+      "kind": "film",
+      "year": 2022,
+      "genres": ["Aventure"],
+      "poster": "#2a3340",
+      "synopsis": "Une expédition traverse un plateau où le vent n'émet plus aucun son.",
+      "episodes": [{"id": "1", "number": 1, "title": "Film"}]
+    },
+    {
+      "id": "salle-des-cartes",
+      "title": "Salle des cartes",
+      "kind": "serie",
+      "year": 2024,
+      "genres": ["Mystère"],
+      "poster": "#4a3320",
+      "synopsis": "Chaque nuit, une carte murale se redessine pour indiquer un lieu disparu.",
+      "episodes": [
+        {"id": "1", "number": 1, "title": "Le mur est"},
+        {"id": "2", "number": 2, "title": "Échelle 1"}
+      ]
+    }
+  ]
+}

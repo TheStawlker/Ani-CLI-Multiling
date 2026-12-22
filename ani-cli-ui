@@ -1,0 +1,10 @@
+#!/bin/sh
+# Lance l'interface web locale d'ani-cli (Python 3, bibliothèque standard uniquement).
+set -eu
+ROOT=$(CDPATH= cd -- "$(dirname "$0")" && pwd)
+if ! command -v python3 >/dev/null 2>&1; then
+    echo "python3 est requis pour l'interface locale." >&2
+    exit 1
+fi
+export PYTHONPATH="$ROOT${PYTHONPATH:+:$PYTHONPATH}"
+exec python3 "$ROOT/ui/server.py" "$@"
