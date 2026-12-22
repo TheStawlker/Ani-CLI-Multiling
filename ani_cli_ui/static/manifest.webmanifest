@@ -1,0 +1,19 @@
+{
+  "name": "ani-cli",
+  "short_name": "ani-cli",
+  "description": "Interface locale style Netflix pour ani-cli",
+  "lang": "fr",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#141414",
+  "theme_color": "#e50914",
+  "orientation": "landscape",
+  "icons": [
+    {
+      "src": "/static/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

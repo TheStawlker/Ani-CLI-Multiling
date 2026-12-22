@@ -4,6 +4,8 @@
 *.swp
 .DS_Store
 Thumbs.db
+__pycache__/
+*.pyc
 
 # sorties de téléchargement ani-cli
 *.mp4

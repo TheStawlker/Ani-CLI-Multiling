@@ -9,20 +9,21 @@ Fork enrichi de [ani-cli](https://github.com/pystardust/ani-cli) : recherchez, r
 ## Sommaire
 
 1. [Fonctionnalités](#-fonctionnalités)
-2. [Installation](#-installation)
-3. [Mettre à jour la commande](#-mettre-à-jour-la-commande)
-4. [Désinstaller](#-désinstaller)
-5. [Site par défaut](#-site-par-défaut)
-6. [Démarrage rapide](#-démarrage-rapide)
-7. [Les trois sources en détail](#-les-trois-sources-en-détail)
-8. [Toutes les options en ligne de commande](#-toutes-les-options-en-ligne-de-commande)
-9. [Menu pendant la lecture](#-menu-pendant-la-lecture)
-10. [Variables d'environnement](#-variables-denvironnement)
-11. [Fichier de configuration](#-fichier-de-configuration)
-12. [Fichiers utilisés](#-fichiers-utilisés)
-13. [Dépendances](#-dépendances)
-14. [Dépannage](#-dépannage)
-15. [Crédits & licence](#-crédits--licence)
+2. [Interface graphique locale](#-interface-graphique-locale)
+3. [Installation](#-installation)
+4. [Mettre à jour la commande](#-mettre-à-jour-la-commande)
+5. [Désinstaller](#-désinstaller)
+6. [Site par défaut](#-site-par-défaut)
+7. [Démarrage rapide](#-démarrage-rapide)
+8. [Les trois sources en détail](#-les-trois-sources-en-détail)
+9. [Toutes les options en ligne de commande](#-toutes-les-options-en-ligne-de-commande)
+10. [Menu pendant la lecture](#-menu-pendant-la-lecture)
+11. [Variables d'environnement](#-variables-denvironnement)
+12. [Fichier de configuration](#-fichier-de-configuration)
+13. [Fichiers utilisés](#-fichiers-utilisés)
+14. [Dépendances](#-dépendances)
+15. [Dépannage](#-dépannage)
+16. [Crédits & licence](#-crédits--licence)
 
 ---
 
@@ -44,6 +45,71 @@ Fork enrichi de [ani-cli](https://github.com/pystardust/ani-cli) : recherchez, r
 - 🧩 Changement de langue, saison et qualité à la volée pendant la lecture
 
 ---
+
+## 🖥️ Interface graphique locale
+
+`./ani-cli-ui` ouvre une interface web locale style Netflix, en français, **par-dessus** le script `./ani-cli`. La CLI n'est pas réécrite : la recherche, les saisons, les épisodes et les flux passent par les fonctions déjà présentes dans `ani-cli` (anidb, anime-sama, franime, aniworld).
+
+### Lancement
+
+```sh
+./ani-cli-ui
+./ani-cli-ui --host 127.0.0.1 --port 8765
+./ani-cli-ui --host 0.0.0.0 --port 8765 --no-open    # TV / réseau local
+```
+
+Options :
+
+| Option | Défaut | Rôle |
+|---|---|---|
+| `--host` | `127.0.0.1` | Adresse d'écoute (`0.0.0.0` pour une TV ou un autre appareil du réseau) |
+| `--port` | `8765` | Port HTTP. S'il est occupé, un port libre est choisi automatiquement |
+| `--no-open` | désactivé | N'ouvre pas le navigateur |
+| `--ani-cli` | `./ani-cli` | Chemin du script CLI à brancher |
+
+Au démarrage, l'URL réelle est affichée clairement, par exemple :
+
+```
+Interface disponible : http://127.0.0.1:8765/
+```
+
+Prérequis de l'interface : **Python 3** (bibliothèque standard uniquement) et les mêmes outils que la CLI (`curl`, et `python3` ou `jq` pour franime). Pour la lecture : navigateur HTML5, ou `mpv` / `vlc`. Pour les téléchargements : `yt-dlp`, `ffmpeg` ou `curl`.
+
+### Ce que propose l'accueil
+
+L'accueil n'affiche pas de catalogue démo. Il propose :
+
+- une barre de recherche directe sur les sources d'`ani-cli` ;
+- **Reprendre la lecture** à partir de l'historique réel, avec reprise au timestamp ;
+- **Playlists / Ma liste** ;
+- **Téléchargements** (dossier configurable) ;
+- **Sources actives**, avec test / rafraîchissement des domaines.
+
+Dans une fiche, vous pouvez lister les vrais épisodes, lire dans le lecteur intégré, ouvrir `mpv`/`vlc`, télécharger l'épisode, ou lancer la commande `ani-cli` correspondante.
+
+### Navigation TV
+
+Flèches du clavier ou D-pad, **Entrée** pour valider, **Échap** / Retour pour revenir. Les éléments actifs ont un anneau de focus visible. Un manifeste PWA est servi pour l'ajout à l'écran d'accueil.
+
+### Données portables
+
+L'interface respecte :
+
+- `XDG_CONFIG_HOME` → `$XDG_CONFIG_HOME/ani-cli-ui/`
+- `XDG_DATA_HOME` → playlists, historique UI, `sources.d/`
+- `XDG_CACHE_HOME` → cache des domaines et des listes d'épisodes
+- `ANI_CLI_DOWNLOAD_DIR` → dossier des téléchargements
+- `ANI_CLI_HIST_DIR` → historique `ani-cli` (`ani-hsts`)
+
+### Sources custom
+
+Déposez un plugin dans `sources.d/<id>/` (`source.json` + script), ou utilisez le formulaire **Sources → Ajouter une source custom**. L'identifiant est normalisé automatiquement (minuscules, sans accents, espaces → tirets). Toute erreur s'affiche dans l'interface.
+
+### Tests
+
+```sh
+python3 -m unittest discover -s tests -v
+```
 
 ## 📦 Installation
 
